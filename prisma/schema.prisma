@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AccountRole {
+  USER
+  EXPERT
+}
+
+model PaymentAccount {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  role      AccountRole
+  balance   Float     @default(0)
+  currency  String    @default("INR")
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  transactions Transaction[]
+}
+
+enum TransactionDirection {
+  DEBIT
+  CREDIT
+}
+
+enum TransactionStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  CANCELLED
+  REFUNDED
+  PROCESSING
+  DISPUTED
+}
+
+enum TransactionType {
+  RECHARGE
+  DEDUCTION
+  REFUND
+  EARNING
+  WITHDRAWAL
+  ADJUSTMENT
+}
+
+model Transaction {
+  id               Int              @id @default(autoincrement())
+  paymentAccountId Int
+  type             TransactionType
+  amount           Float
+  direction        TransactionDirection
+  description      String?
+  status           TransactionStatus @default(PENDING)
+  externalRefId    String?
+  gateway          String?
+  metadata         Json?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  paymentAccount PaymentAccount @relation(fields: [paymentAccountId], references: [id])
+}
+
+enum SessionType {
+  CHAT
+  CALL
+}
+
+model BillingRecord {
+  id             Int        @id @default(autoincrement())
+  sessionType    SessionType
+  sessionId      String
+  userId         Int
+  expertId       Int
+  billedMinutes  Int
+  ratePerMinute  Float
+  totalAmount    Float
+  transactionId  Int?
+  createdAt      DateTime    @default(now())
+}
