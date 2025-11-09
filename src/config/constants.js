@@ -1,0 +1,108 @@
+module.exports = {
+  // Account Roles
+  ACCOUNT_ROLES: {
+    USER: 'USER',
+    EXPERT: 'EXPERT'
+  },
+
+  // Transaction Types
+  TRANSACTION_TYPES: {
+    RECHARGE: 'RECHARGE',
+    DEDUCTION: 'DEDUCTION',
+    REFUND: 'REFUND',
+    EARNING: 'EARNING',
+    WITHDRAWAL: 'WITHDRAWAL',
+    ADJUSTMENT: 'ADJUSTMENT'
+  },
+
+  // Transaction Directions
+  TRANSACTION_DIRECTIONS: {
+    DEBIT: 'DEBIT',
+    CREDIT: 'CREDIT'
+  },
+
+  // Transaction Status
+  TRANSACTION_STATUS: {
+    PENDING: 'PENDING',
+    SUCCESS: 'SUCCESS',
+    FAILED: 'FAILED',
+    CANCELLED: 'CANCELLED',
+    REFUNDED: 'REFUNDED',
+    PROCESSING: 'PROCESSING',
+    DISPUTED: 'DISPUTED'
+  },
+
+  // Session Types
+  SESSION_TYPES: {
+    CHAT: 'CHAT',
+    CALL: 'CALL'
+  },
+
+  // Payment Gateways
+  PAYMENT_GATEWAYS: {
+    RAZORPAY: 'razorpay'
+  },
+
+  // Error Codes
+  ERROR_CODES: {
+    INSUFFICIENT_BALANCE: 'INSUFFICIENT_BALANCE',
+    ACCOUNT_NOT_FOUND: 'ACCOUNT_NOT_FOUND',
+    ACCOUNT_INACTIVE: 'ACCOUNT_INACTIVE',
+    INVALID_TRANSACTION: 'INVALID_TRANSACTION',
+    DUPLICATE_TRANSACTION: 'DUPLICATE_TRANSACTION',
+    PAYMENT_GATEWAY_ERROR: 'PAYMENT_GATEWAY_ERROR',
+    INVALID_SIGNATURE: 'INVALID_SIGNATURE',
+    TRANSACTION_NOT_FOUND: 'TRANSACTION_NOT_FOUND',
+    REFUND_NOT_ALLOWED: 'REFUND_NOT_ALLOWED',
+    PAYOUT_FAILED: 'PAYOUT_FAILED',
+    INVALID_BANK_ACCOUNT: 'INVALID_BANK_ACCOUNT',
+    MIN_AMOUNT_NOT_MET: 'MIN_AMOUNT_NOT_MET'
+  },
+
+  // Business Configuration
+  BUSINESS_CONFIG: {
+    COMMISSION_PERCENTAGE: parseInt(process.env.COMMISSION_PERCENTAGE) || 20,
+    MIN_PAYOUT_AMOUNT: parseFloat(process.env.MIN_PAYOUT_AMOUNT) || 100,
+    MIN_RECHARGE_AMOUNT: parseFloat(process.env.MIN_RECHARGE_AMOUNT) || 10,
+    LOW_BALANCE_THRESHOLD: parseFloat(process.env.LOW_BALANCE_THRESHOLD) || 50,
+    DEFAULT_CURRENCY: 'INR'
+  },
+
+  // WebSocket Events
+  SOCKET_EVENTS: {
+    BILLING_SESSION_START: 'billing:session:start',
+    BILLING_SESSION_TICK: 'billing:session:tick',
+    BILLING_SESSION_INSUFFICIENT: 'billing:session:insufficient',
+    BILLING_SESSION_END: 'billing:session:end',
+    BALANCE_UPDATED: 'balance:updated',
+    LOW_BALANCE_WARNING: 'low:balance:warning'
+  },
+
+  // Razorpay Events
+  RAZORPAY_EVENTS: {
+    PAYMENT_AUTHORIZED: 'payment.authorized',
+    PAYMENT_CAPTURED: 'payment.captured',
+    PAYMENT_FAILED: 'payment.failed',
+    REFUND_CREATED: 'refund.created',
+    REFUND_PROCESSED: 'refund.processed',
+    PAYOUT_INITIATED: 'payout.initiated',
+    PAYOUT_PROCESSED: 'payout.processed',
+    PAYOUT_REVERSED: 'payout.reversed',
+    PAYOUT_FAILED: 'payout.failed'
+  },
+
+  // HTTP Status Codes
+  HTTP_STATUS: {
+    OK: 200,
+    CREATED: 201,
+    BAD_REQUEST: 400,
+    UNAUTHORIZED: 401,
+    PAYMENT_REQUIRED: 402,
+    FORBIDDEN: 403,
+    NOT_FOUND: 404,
+    CONFLICT: 409,
+    UNPROCESSABLE_ENTITY: 422,
+    INTERNAL_SERVER_ERROR: 500,
+    BAD_GATEWAY: 502
+  }
+};
