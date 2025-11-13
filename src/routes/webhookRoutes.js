@@ -1,15 +1,52 @@
 const express = require('express');
 const router = express.Router();
 
-// Note: Webhooks should not have authentication middleware
-// They verify using signature
+const webhookController = require('../controllers/webhookController');
+const { webhookLimiter } = require('../middlewares/rateLimiter');
+const { authenticate, isAdmin } = require('../middlewares/auth');
 
-// TODO: Implement webhook routes
-// - POST /razorpay/payment
-// - POST /razorpay/payout
+/**
+ * @route   POST /webhooks/razorpay/payment
+ * @desc    Handle Razorpay payment webhooks
+ * @access  Public (verified via signature)
+ */
+router.post(
+  '/razorpay/payment',
+  webhookLimiter,
+  webhookController.handleRazorpayPaymentWebhook
+);
 
-router.get('/health', (req, res) => {
-  res.json({ message: 'Webhook routes - coming soon' });
-});
+/**
+ * @route   POST /webhooks/razorpay/payout
+ * @desc    Handle Razorpay payout webhooks
+ * @access  Public (verified via signature)
+ */
+router.post(
+  '/razorpay/payout',
+  webhookLimiter,
+  webhookController.handleRazorpayPayoutWebhook
+);
+
+/**
+ * @route   GET /webhooks/stats
+ * @desc    Get webhook statistics
+ * @access  Admin only
+ */
+router.get(
+  '/stats',
+  authenticate,
+  isAdmin,
+  webhookController.getWebhookStats
+);
+
+/**
+ * @route   POST /webhooks/test
+ * @desc    Test webhook endpoint (development only)
+ * @access  Public (development only)
+ */
+router.post(
+  '/test',
+  webhookController.testWebhook
+);
 
 module.exports = router;
