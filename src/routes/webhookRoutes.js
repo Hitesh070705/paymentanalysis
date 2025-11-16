@@ -3,7 +3,7 @@ const router = express.Router();
 
 const webhookController = require('../controllers/webhookController');
 const { webhookLimiter } = require('../middlewares/rateLimiter');
-const { authenticate, isAdmin } = require('../middlewares/auth');
+const { authenticate, isAdmin } = require('../middlewares/auth.js');
 
 /**
  * @route   POST /webhooks/razorpay/payment

@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 const transactionController = require('../controllers/transactionController');
-const { authenticate, isAdmin } = require('../middlewares/auth');
+const { authenticate, isAdmin } = require('../middlewares/auth.js');
 const validate = require('../middlewares/validate');
 const {
   getUserTransactionsValidation,
@@ -11,7 +11,7 @@ const {
   getPendingTransactionsValidation,
   updateTransactionStatusValidation,
   getTransactionStatsValidation
-} = require('../validators/transactionValidators');
+} = require('../middlewares/transactionValidators');
 
 /**
  * @route   GET /api/transactions/pending

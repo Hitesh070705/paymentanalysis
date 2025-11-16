@@ -2,12 +2,12 @@ const express = require('express');
 const router = express.Router();
 
 const adminController = require('../controllers/adminController');
-const { authenticate, isAdmin } = require('../middlewares/auth');
+const { authenticate, isAdmin } = require('../middlewares/auth.js');
 const validate = require('../middlewares/validate');
 const {
   adjustBalanceValidation,
   updateTransactionStatusValidation
-} = require('../validators/adminValidators');
+} = require('../middlewares/adminValidators');
 
 // All admin routes require authentication and admin role
 router.use(authenticate);

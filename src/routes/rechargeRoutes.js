@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 const rechargeController = require('../controllers/rechargeController');
-const { authenticate } = require('../middlewares/auth');
+const { authenticate } = require('../middlewares/auth.js');
 const { paymentLimiter, webhookLimiter } = require('../middlewares/rateLimiter');
 const validate = require('../middlewares/validate');
 const {

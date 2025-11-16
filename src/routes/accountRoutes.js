@@ -2,13 +2,13 @@ const express = require('express');
 const router = express.Router();
 
 const accountController = require('../controllers/accountController');
-const { authenticate, isAdmin } = require('../middlewares/auth');
+const { authenticate, isAdmin } = require('../middlewares/auth.js');
 const validate = require('../middlewares/validate');
 const {
   createAccountValidation,
   getAccountValidation,
   updateStatusValidation
-} = require('../validators/accountValidators');
+} = require('../middlewares/accountValidators');
 
 /**
  * @route   POST /api/accounts/create

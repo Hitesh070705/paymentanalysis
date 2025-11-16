@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 const internalController = require('../controllers/internalController');
-const { authenticateInternal } = require('../middlewares/auth');
+const { authenticateInternal } = require('../middlewares/auth.js');
 const validate = require('../middlewares/validate');
 const {
   checkBalanceValidation,
@@ -11,7 +11,7 @@ const {
   verifyAccountValidation,
   getHoldDetailsValidation,
   getUserHoldsValidation
-} = require('../validators/internalValidators');
+} = require('../middlewares/internalValidators');
 
 // All internal routes require internal API key
 router.use(authenticateInternal);

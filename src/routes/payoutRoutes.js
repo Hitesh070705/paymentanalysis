@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 const payoutController = require('../controllers/payoutController');
-const { authenticate, isExpert } = require('../middlewares/auth');
+const { authenticate, isExpert } = require('../middlewares/auth.js');
 const { webhookLimiter } = require('../middlewares/rateLimiter');
 const validate = require('../middlewares/validate');
 const {
@@ -11,7 +11,7 @@ const {
   getPayoutHistoryValidation,
   addBankAccountValidation,
   getEligibleAmountValidation
-} = require('../validators/payoutValidators');
+} = require('../middlewares/payoutValidators');
 
 /**
  * @route   POST /api/payout/initiate

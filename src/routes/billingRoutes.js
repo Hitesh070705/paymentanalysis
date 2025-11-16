@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 const billingController = require('../controllers/billingController');
-const { authenticate } = require('../middlewares/auth');
+const { authenticate } = require('../middlewares/auth.js');
 const validate = require('../middlewares/validate');
 const {
   startSessionValidation,
@@ -10,7 +10,7 @@ const {
   creditExpertValidation,
   endSessionValidation,
   getSessionDetailsValidation
-} = require('../validators/billingValidators');
+} = require('../middlewares/billingValidators');
 
 /**
  * @route   POST /api/billing/session/start
