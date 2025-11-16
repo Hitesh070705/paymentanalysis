@@ -9,7 +9,7 @@ const {
   initiateRechargeValidation,
   verifyPaymentValidation,
   getRechargeHistoryValidation
-} = require('../validators/rechargeValidators');
+} = require('../middlewares/rechargeValidators');
 
 /**
  * @route   POST /api/recharge/initiate
