@@ -41,7 +41,7 @@ router.get(
   authenticate,
   userIdValidation,
   validate,
-  transactionController.getTransactionHistory
+  transactionController.getUserTransactions
 );
 
 /**
