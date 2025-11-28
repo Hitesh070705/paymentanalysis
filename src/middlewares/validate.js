@@ -4,7 +4,7 @@ const ResponseHandler = require('../utils/responseHandler');
 /**
  * Validate request based on validation chain
  */
-const validate = (req, res, next) => {
+const  validate = (req, res, next) => {
   const errors = validationResult(req);
 
   if (!errors.isEmpty()) {
