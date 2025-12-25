@@ -32,18 +32,24 @@ class PayoutService {
    * Initiate payout to expert's bank account
    */
   async initiatePayout(expertId, amount, bankAccountDetails) {
-    // Get expert account
-    const expertAccount = await accountRepository.findByUserIdAndRole(
+    // Get expert/listener account
+    let expertAccount = await accountRepository.findByUserIdAndRole(
       expertId,
       ACCOUNT_ROLES.EXPERT
     );
+    if (!expertAccount) {
+      expertAccount = await accountRepository.findByUserIdAndRole(
+        expertId,
+        ACCOUNT_ROLES.LISTENER
+      );
+    }
     
     if (!expertAccount) {
-      throw new NotFoundError('Expert payment account not found');
+      throw new NotFoundError('Expert/Listener payment account not found');
     }
 
     if (!expertAccount.isActive) {
-      throw new ForbiddenError('Expert account is inactive');
+      throw new ForbiddenError('Expert/Listener account is inactive');
     }
 
     // Validate minimum payout amount
@@ -414,13 +420,19 @@ class PayoutService {
    * Get payout history for expert
    */
   async getPayoutHistory(expertId, filters = {}, pagination = {}) {
-    const expertAccount = await accountRepository.findByUserIdAndRole(
+    let expertAccount = await accountRepository.findByUserIdAndRole(
       expertId,
       ACCOUNT_ROLES.EXPERT
     );
+    if (!expertAccount) {
+      expertAccount = await accountRepository.findByUserIdAndRole(
+        expertId,
+        ACCOUNT_ROLES.LISTENER
+      );
+    }
     
     if (!expertAccount) {
-      throw new NotFoundError('Expert payment account not found');
+      throw new NotFoundError('Expert/Listener payment account not found');
     }
 
     const payoutFilters = {
@@ -453,14 +465,20 @@ class PayoutService {
    * Add bank account for expert
    */
   async addBankAccount(expertId, accountDetails) {
-    // Validate expert exists
-    const expertAccount = await accountRepository.findByUserIdAndRole(
+    // Validate expert/listener exists
+    let expertAccount = await accountRepository.findByUserIdAndRole(
       expertId,
       ACCOUNT_ROLES.EXPERT
     );
+    if (!expertAccount) {
+      expertAccount = await accountRepository.findByUserIdAndRole(
+        expertId,
+        ACCOUNT_ROLES.LISTENER
+      );
+    }
     
     if (!expertAccount) {
-      throw new NotFoundError('Expert payment account not found');
+      throw new NotFoundError('Expert/Listener payment account not found');
     }
 
     // Validate IFSC
@@ -497,13 +515,19 @@ class PayoutService {
    * Get eligible amount for payout
    */
   async getEligibleAmount(expertId) {
-    const expertAccount = await accountRepository.findByUserIdAndRole(
+    let expertAccount = await accountRepository.findByUserIdAndRole(
       expertId,
       ACCOUNT_ROLES.EXPERT
     );
+    if (!expertAccount) {
+      expertAccount = await accountRepository.findByUserIdAndRole(
+        expertId,
+        ACCOUNT_ROLES.LISTENER
+      );
+    }
     
     if (!expertAccount) {
-      throw new NotFoundError('Expert payment account not found');
+      throw new NotFoundError('Expert/Listener payment account not found');
     }
 
     // Check for any processing payouts

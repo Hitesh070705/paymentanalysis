@@ -2,7 +2,8 @@ module.exports = {
   // Account Roles
   ACCOUNT_ROLES: {
     USER: 'USER',
-    EXPERT: 'EXPERT'
+    EXPERT: 'EXPERT',
+    LISTENER: 'LISTENER'
   },
 
   // Transaction Types

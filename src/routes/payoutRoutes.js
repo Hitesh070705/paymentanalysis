@@ -15,8 +15,8 @@ const {
 
 /**
  * @route   POST /api/payout/initiate
- * @desc    Initiate payout to expert's bank account
- * @access  Private (Expert only)
+ * @desc    Initiate payout to expert/listener's bank account
+ * @access  Private (Expert/Listener only)
  */
 router.post(
   '/initiate',
@@ -52,8 +52,8 @@ router.post(
 
 /**
  * @route   GET /api/payout/history/:expertId
- * @desc    Get payout history for expert
- * @access  Private (Expert only)
+ * @desc    Get payout history for expert/listener
+ * @access  Private (Expert/Listener only)
  */
 router.get(
   '/history/:expertId',
@@ -65,8 +65,8 @@ router.get(
 
 /**
  * @route   POST /api/payout/bank-account
- * @desc    Add or update expert's bank account details
- * @access  Private (Expert only)
+ * @desc    Add or update expert/listener's bank account details
+ * @access  Private (Expert/Listener only)
  */
 router.post(
   '/bank-account',

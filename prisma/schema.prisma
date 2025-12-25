@@ -10,6 +10,7 @@ datasource db {
 enum AccountRole {
   USER
   EXPERT
+  LISTENER
 }
 
 model PaymentAccount {

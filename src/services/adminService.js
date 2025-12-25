@@ -178,13 +178,18 @@ class AdminService {
    * Adjust user balance manually
    */
   async adjustBalance(userId, amount, direction, reason, adminId) {
-    // Get user account (try USER first, then EXPERT)
+    // Get user account (try USER first, then EXPERT, then LISTENER)
     let account = await accountRepository.findByUserIdAndRole(userId, ACCOUNT_ROLES.USER);
     let role = ACCOUNT_ROLES.USER;
     
     if (!account) {
       account = await accountRepository.findByUserIdAndRole(userId, ACCOUNT_ROLES.EXPERT);
       role = ACCOUNT_ROLES.EXPERT;
+    }
+
+    if (!account) {
+      account = await accountRepository.findByUserIdAndRole(userId, ACCOUNT_ROLES.LISTENER);
+      role = ACCOUNT_ROLES.LISTENER;
     }
 
     if (!account) {
@@ -340,6 +345,7 @@ class AdminService {
     const [
       totalUsers,
       totalExperts,
+      totalListeners,
       totalTransactions,
       totalRevenue,
       activeUsers,
@@ -347,6 +353,7 @@ class AdminService {
     ] = await Promise.all([
       prisma.paymentAccount.count({ where: { role: ACCOUNT_ROLES.USER } }),
       prisma.paymentAccount.count({ where: { role: ACCOUNT_ROLES.EXPERT } }),
+      prisma.paymentAccount.count({ where: { role: ACCOUNT_ROLES.LISTENER } }),
       prisma.transaction.count(),
       prisma.billingRecord.aggregate({ _sum: { totalAmount: true } }),
       prisma.paymentAccount.count({ where: { isActive: true } }),
@@ -370,6 +377,7 @@ class AdminService {
     return {
       totalUsers,
       totalExperts,
+      totalListeners,
       totalTransactions,
       totalRevenue: totalRevenue._sum.totalAmount || 0,
       activeUsers,

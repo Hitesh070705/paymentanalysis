@@ -40,7 +40,7 @@ router.post(
 
 /**
  * @route   POST /api/billing/session/credit-expert
- * @desc    Credit expert with earnings
+ * @desc    Credit expert/listener with earnings
  * @access  Private
  */
 router.post(

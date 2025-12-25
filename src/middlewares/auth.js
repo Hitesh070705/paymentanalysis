@@ -71,15 +71,15 @@ const isAdmin = asyncHandler(async (req, res, next) => {
 });
 
 /**
- * Check if user is expert
+ * Check if user is expert or listener
  */
 const isExpert = asyncHandler(async (req, res, next) => {
   if (!req.user) {
     throw new UnauthorizedError('Authentication required');
   }
 
-  if (req.user.role !== 'EXPERT') {
-    throw new UnauthorizedError('Expert access required');
+  if (req.user.role !== 'EXPERT' && req.user.role !== 'LISTENER') {
+    throw new UnauthorizedError('Expert or Listener access required');
   }
 
   next();

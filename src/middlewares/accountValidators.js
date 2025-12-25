@@ -15,7 +15,7 @@ const createAccountValidation = [
     .notEmpty()
     .withMessage('Role is required')
     .isIn(Object.values(ACCOUNT_ROLES))
-    .withMessage('Invalid role. Must be USER or EXPERT'),
+    .withMessage('Invalid role. Must be USER, EXPERT, or LISTENER'),
   
   body('currency')
     .optional()

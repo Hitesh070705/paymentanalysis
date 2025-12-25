@@ -73,7 +73,17 @@ class AccountService {
       // Try to find expert account
       const expertAccount = await accountRepository.findByUserIdAndRole(userId, ACCOUNT_ROLES.EXPERT);
       if (!expertAccount) {
-        throw new NotFoundError('Payment account not found');
+        // Try to find listener account
+        const listenerAccount = await accountRepository.findByUserIdAndRole(userId, ACCOUNT_ROLES.LISTENER);
+        if (!listenerAccount) {
+          throw new NotFoundError('Payment account not found');
+        }
+        
+        const updatedAccount = await accountRepository.updateStatus(listenerAccount.id, isActive);
+        
+        logger.info(`Account status updated for listener ${userId}: ${isActive}, reason: ${reason}`);
+        
+        return updatedAccount;
       }
       
       const updatedAccount = await accountRepository.updateStatus(expertAccount.id, isActive);

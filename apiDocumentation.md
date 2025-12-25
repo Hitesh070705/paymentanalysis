@@ -25,7 +25,7 @@
 ```json
 {
   "userId": 123,
-  "role": "USER", // or "EXPERT"
+  "role": "USER", // or "EXPERT" or "LISTENER"
   "currency": "INR"
 }
 ```
@@ -59,7 +59,7 @@
 **Description:** Retrieves complete payment account information for a user.
 
 **Query Parameters:**
-- `role` (optional): "USER" or "EXPERT" - to specify which account to fetch
+- `role` (optional): "USER", "EXPERT", or "LISTENER" - to specify which account to fetch
 
 **Response (200 OK):**
 ```json
@@ -89,7 +89,7 @@
 **Description:** Retrieves only the current balance for a user (lightweight endpoint for frequent checks).
 
 **Query Parameters:**
-- `role` (optional): "USER" or "EXPERT"
+- `role` (optional): "USER", "EXPERT", or "LISTENER"
 
 **Response (200 OK):**
 ```json
@@ -1098,7 +1098,7 @@
 **Description:** Simplified endpoint to get user's wallet balance.
 
 **Query Parameters:**
-- `role` (optional): "USER" or "EXPERT"
+- `role` (optional): "USER", "EXPERT", or "LISTENER"
 
 **Response (200 OK):**
 ```json
@@ -1402,7 +1402,7 @@
 
 ### Security Considerations
 1. **Authentication:** All endpoints require JWT authentication
-2. **Authorization:** Role-based access control (USER, EXPERT, ADMIN)
+2. **Authorization:** Role-based access control (USER, EXPERT, LISTENER, ADMIN)
 3. **Rate Limiting:** Apply aggressive rate limiting on payment endpoints
 4. **Idempotency:** Use `externalRefId` or request IDs for idempotent operations
 5. **Webhook Security:** Always verify signatures from Razorpay

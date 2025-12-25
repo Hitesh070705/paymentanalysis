@@ -67,14 +67,17 @@ class BillingService {
       });
     }
 
-    // Get expert account
-    const expertAccount = await accountRepository.findByUserIdAndRole(expertId, ACCOUNT_ROLES.EXPERT);
-    if (!expertAccount) {
-      throw new NotFoundError('Expert payment account not found');
+    // Get expert/listener account
+    let providerAccount = await accountRepository.findByUserIdAndRole(expertId, ACCOUNT_ROLES.EXPERT);
+    if (!providerAccount) {
+      providerAccount = await accountRepository.findByUserIdAndRole(expertId, ACCOUNT_ROLES.LISTENER);
+    }
+    if (!providerAccount) {
+      throw new NotFoundError('Expert/Listener payment account not found');
     }
 
-    if (!expertAccount.isActive) {
-      throw new ForbiddenError('Expert account is inactive');
+    if (!providerAccount.isActive) {
+      throw new ForbiddenError('Expert/Listener account is inactive');
     }
 
     // Create billing record
@@ -252,13 +255,19 @@ class BillingService {
       throw new ConflictError('Expert already credited for this session');
     }
 
-    // Get expert account
-    const expertAccount = await accountRepository.findByUserIdAndRole(
+    // Get expert/listener account
+    let expertAccount = await accountRepository.findByUserIdAndRole(
       billingRecord.expertId,
       ACCOUNT_ROLES.EXPERT
     );
     if (!expertAccount) {
-      throw new NotFoundError('Expert payment account not found');
+      expertAccount = await accountRepository.findByUserIdAndRole(
+        billingRecord.expertId,
+        ACCOUNT_ROLES.LISTENER
+      );
+    }
+    if (!expertAccount) {
+      throw new NotFoundError('Expert/Listener payment account not found');
     }
 
     const grossAmount = billingRecord.totalAmount;
